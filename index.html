@@ -3,245 +3,296 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Adminduk - Desa Kemojing</title>
+  <title>Portal Pelayanan Adminduk - Pemerintah Desa Kemojing</title>
   <style>
-    :root { --nav:#4c5bd4; --nav-dark:#3b47b3; --accent:#0284c7; --bg:#f1f5f9; --card:#fff; --text:#0f172a; --muted:#64748b; --border:#cbd5e1; }
+    :root {
+      --hdr:#0b132b; --hdr-nav:#162447; --emerald:#10b981; --emerald-d:#059669;
+      --bg:#f1f5f9; --card:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0;
+    }
     * { box-sizing:border-box; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
-    body { margin:0; display:flex; min-height:100vh; background:var(--bg); color:var(--text); }
-    .sidebar { width:220px; background:linear-gradient(180deg,var(--nav),var(--nav-dark)); color:#fff; flex-shrink:0; display:flex; flex-direction:column; }
-    .brand { padding:18px 16px; font-weight:700; border-bottom:1px solid rgba(255,255,255,.15); }
-    .nav-btn { width:100%; text-align:left; background:none; border:0; color:#e2e8f0; padding:13px 16px; cursor:pointer; font-size:14px; }
-    .nav-btn.active, .nav-btn:hover { background:rgba(255,255,255,.16); color:#fff; font-weight:600; }
-    .main { flex:1; padding:20px; max-width:1100px; }
-    .tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
-    .tab { border:1px solid var(--border); background:#fff; padding:8px 12px; border-radius:6px; cursor:pointer; font-size:13px; }
-    .tab.active { background:var(--accent); color:#fff; border-color:var(--accent); }
-    .panel { background:var(--card); border:1px solid var(--border); border-radius:8px; overflow:hidden; margin-bottom:16px; }
-    .panel-head { background:var(--accent); color:#fff; padding:10px 16px; font-weight:600; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; padding:16px; }
-    label { display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:4px; }
-    input, select, textarea { width:100%; padding:9px 10px; border:1px solid var(--border); border-radius:6px; font-size:14px; }
-    .actions { padding:12px 16px; background:#f8fafc; border-top:1px solid var(--border); display:flex; gap:10px; flex-wrap:wrap; }
-    button.primary { background:#16a34a; color:#fff; border:0; padding:10px 16px; border-radius:6px; cursor:pointer; font-weight:600; }
-    button.secondary { background:#334155; color:#fff; border:0; padding:10px 14px; border-radius:6px; cursor:pointer; }
+    body { margin:0; background:var(--bg); color:var(--text); }
+    header { background:var(--hdr); color:#fff; }
+    .hdr-top { max-width:1280px; margin:auto; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:14px; }
+    .logo { width:44px; height:44px; border-radius:12px; background:#1e293b; border:1px solid #334155; display:grid; place-items:center; font-size:20px; }
+    .badge { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.04em; color:#34d399; background:rgba(16,185,129,.15); border:1px solid rgba(16,185,129,.35); padding:3px 10px; border-radius:999px; margin-bottom:4px; }
+    .brand h1 { margin:0; font-size:18px; letter-spacing:.02em; }
+    .brand small { color:#cbd5e1; font-size:12px; }
+    .brand small b { color:#34d399; }
+    .btn-ghost { background:#1e293b; color:#e2e8f0; border:1px solid #334155; padding:8px 14px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600; }
+    .nav-bar { background:var(--hdr-nav); border-top:1px solid rgba(255,255,255,.08); }
+    .nav-inner { max-width:1280px; margin:auto; padding:8px 20px; display:flex; gap:8px; overflow-x:auto; }
+    .nav-btn { white-space:nowrap; background:transparent; color:#cbd5e1; border:0; padding:9px 14px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600; display:flex; align-items:center; gap:6px; }
+    .nav-btn:hover { background:rgba(255,255,255,.08); color:#fff; }
+    .nav-btn.active { background:var(--emerald); color:#fff; }
+    .pill { background:#10b981; color:#064e3b; font-size:11px; padding:1px 7px; border-radius:999px; font-weight:700; }
+    main { max-width:1280px; margin:20px auto; padding:0 20px 40px; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-bottom:20px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; box-shadow:0 1px 2px rgba(0,0,0,.03); }
+    .card-top { display:flex; justify-content:space-between; align-items:flex-start; }
+    .card-title { font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; }
+    .card-num { font-size:28px; font-weight:800; margin:6px 0 4px; }
+    .card-sub { font-size:12px; color:var(--muted); }
+    .icon-box { width:40px; height:40px; border-radius:10px; display:grid; place-items:center; font-size:18px; }
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:16px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+    label { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:5px; }
+    input, select, textarea { width:100%; padding:9px 11px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; }
+    .actions { margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; }
+    .btn-primary { background:var(--emerald); color:#fff; border:0; padding:10px 16px; border-radius:8px; cursor:pointer; font-weight:700; }
+    .btn-primary:hover { background:var(--emerald-d); }
+    .btn-dark { background:#0f172a; color:#fff; border:0; padding:10px 16px; border-radius:8px; cursor:pointer; font-weight:600; }
     .hidden { display:none; }
-    iframe { width:100%; height:520px; border:1px solid var(--border); border-radius:8px; background:#fff; }
+    iframe { width:100%; height:720px; border:1px solid var(--border); border-radius:10px; background:#fff; }
     table { width:100%; border-collapse:collapse; font-size:13px; }
-    th, td { border-bottom:1px solid var(--border); padding:8px 10px; text-align:left; }
+    th, td { border-bottom:1px solid var(--border); padding:9px 10px; text-align:left; }
+    .note { background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; padding:10px 12px; border-radius:8px; font-size:13px; margin-bottom:14px; }
   </style>
 </head>
 <body>
-  <aside class="sidebar">
-    <div class="brand">DESA KEMOJING<br><small style="opacity:.8">Adminduk &amp; Pencapil</small></div>
-    <button class="nav-btn active" data-page="beranda">Beranda</button>
-    <button class="nav-btn" data-page="keluarga">Data Keluarga</button>
-    <button class="nav-btn" data-page="yanduk">Formulir Yanduk</button>
-    <button class="nav-btn" data-page="pencapil">Formulir Pencapil</button>
-    <button class="nav-btn" data-page="umum">Formulir Umum</button>
-    <button class="nav-btn" data-page="pengaturan">Pengaturan</button>
-  </aside>
+  <header>
+    <div class="hdr-top">
+      <div class="brand">
+        <div class="logo">🛡️</div>
+        <div>
+          <span class="badge">PORTAL PELAYANAN ADMINDUK</span>
+          <h1>PEMERINTAH DESA KEMOJING</h1>
+          <small>Kecamatan Binangun, Kabupaten Cilacap — <b>Kode Wilayah: 3301150014</b></small>
+        </div>
+      </div>
+      <button class="btn-ghost" onclick="go('pengaturan')">⚙️ Integrasi &amp; Pengaturan</button>
+    </div>
+    <nav class="nav-bar">
+      <div class="nav-inner">
+        <button class="nav-btn active" data-page="beranda">🏠 Beranda</button>
+        <button class="nav-btn" data-page="f201">📄 Formulir F-2.01A</button>
+        <button class="nav-btn" data-page="sptjm">📝 SPTJM</button>
+        <button class="nav-btn" data-page="f229">📋 F-2.29 Lama &amp; Pemakaman</button>
+        <button class="nav-btn" data-page="riwayat">🗂️ Riwayat &amp; Arsip <span class="pill" id="nav-count">0</span></button>
+        <button class="nav-btn" data-page="pengaturan">🎛️ Pengaturan</button>
+      </div>
+    </nav>
+  </header>
 
-  <main class="main">
-    <section id="page-beranda" class="panel">
-      <div class="panel-head">Beranda Pelayanan Kemojing</div>
-      <div class="grid">
-        <div><strong>Total Arsip Lokal:</strong> <span id="stat-arsip">0</span></div>
-        <div><strong>Nomor Surat Berikutnya:</strong> <span id="stat-nosurat">474.3/01/2026</span></div>
-        <div><strong>Penandatangan Aktif:</strong> <span id="stat-ttd">-</span></div>
+  <main>
+    <!-- BERANDA -->
+    <section id="page-beranda">
+      <div class="cards">
+        <div class="card">
+          <div class="card-top">
+            <div><div class="card-title">Total Arsip</div><div class="card-num" id="stat-total">0</div><div class="card-sub">Arsip tersimpan lokal</div></div>
+            <div class="icon-box" style="background:#f1f5f9;">📦</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <div><div class="card-title">F-2.01A</div><div class="card-num" style="color:#2563eb;" id="stat-f201">0</div><div class="card-sub">Kelahiran / Kematian</div></div>
+            <div class="icon-box" style="background:#eff6ff;">📄</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <div><div class="card-title">SPTJM</div><div class="card-num" style="color:#d97706;" id="stat-sptjm">0</div><div class="card-sub">Cetak langsung HTML</div></div>
+            <div class="icon-box" style="background:#fffbeb;">📝</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <div><div class="card-title">F-2.29 Lama</div><div class="card-num" style="color:#059669;" id="stat-f229">0</div><div class="card-sub" id="stat-next">Berikutnya: 474.3/01/2026</div></div>
+            <div class="icon-box" style="background:#ecfdf5;">📋</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin:0 0 12px;">Akses Cepat Layanan</h3>
+        <div class="actions" style="margin-top:0;">
+          <button class="btn-primary" onclick="go('f201')">Buka Formulir F-2.01A</button>
+          <button class="btn-dark" onclick="go('sptjm')">Buka SPTJM</button>
+          <button class="btn-dark" onclick="go('f229')">Buka F-2.29 Lama</button>
+          <button class="btn-ghost" style="background:#fff;color:#0f172a;border-color:#cbd5e1;" onclick="bukaGasTab()">↗ Buka Tab Pencapil Penuh (Apps Script)</button>
+        </div>
       </div>
     </section>
 
-    <section id="page-keluarga" class="panel hidden">
-      <div class="panel-head">Data Keluarga &amp; Riwayat Surat</div>
-      <div style="padding:16px; overflow:auto;">
+    <!-- EMBED APPS SCRIPT PENCAPIL (F-2.01A, SPTJM, F-2.29 LAMA) -->
+    <section id="page-f201" class="panel hidden">
+      <div class="note">Terhubung ke backend Pencapil Apps Script ID: <b>1svGcvUrOR_ykXnCzj--5CuUY1OxxI-fhNoj6S8ztwBWkEUrEH2cpESkY</b>. Jika iframe kosong/diblokir Google, klik tombol <b>Buka di Tab Baru</b> atau pastikan URL <code>/exec</code> di menu <b>Pengaturan</b> sudah benar.</div>
+      <div class="actions" style="margin:0 0 12px;">
+        <button class="btn-primary" onclick="muatGas()">Muat / Refresh Pencapil</button>
+        <button class="btn-dark" onclick="bukaGasTab()">↗ Buka di Tab Baru</button>
+      </div>
+      <iframe id="gas-frame" title="Aplikasi Pencapil Kemojing"></iframe>
+    </section>
+
+    <!-- SPTJM & F-2.29 diarahkan ke form cepat lokal + tombol buka Apps Script -->
+    <section id="page-sptjm" class="panel hidden">
+      <h3 style="margin:0 0 10px;">SPTJM (Cetak Langsung HTML)</h3>
+      <div class="grid">
+        <div><label>NIK</label><input id="sptjm-nik" maxlength="16" placeholder="16 digit NIK" /></div>
+        <div><label>Nama Lengkap</label><input id="sptjm-nama" /></div>
+        <div><label>Keterangan</label><input id="sptjm-ket" /></div>
+      </div>
+      <div class="actions">
+        <button class="btn-primary" onclick="simpanCetak('SPTJM','sptjm-nik','sptjm-nama','sptjm-ket')">Simpan &amp; Preview Cetak</button>
+        <button class="btn-dark" onclick="go('f201')">Buka di Apps Script</button>
+      </div>
+    </section>
+
+    <section id="page-f229" class="panel hidden">
+      <h3 style="margin:0 0 10px;">F-2.29 Lama &amp; Keterangan Pemakaman</h3>
+      <div class="grid">
+        <div><label>NIK Almarhum / Pemohon</label><input id="f229-nik" maxlength="16" placeholder="16 digit NIK" /></div>
+        <div><label>Nama Almarhum</label><input id="f229-nama" /></div>
+        <div><label>Tempat &amp; Tanggal Pemakaman</label><input id="f229-ket" /></div>
+      </div>
+      <div class="actions">
+        <button class="btn-primary" onclick="simpanCetak('F-2.29 LAMA','f229-nik','f229-nama','f229-ket')">Simpan &amp; Preview Cetak</button>
+        <button class="btn-dark" onclick="go('f201')">Buka di Apps Script</button>
+      </div>
+    </section>
+
+    <!-- RIWAYAT -->
+    <section id="page-riwayat" class="panel hidden">
+      <h3 style="margin:0 0 12px;">Riwayat &amp; Arsip Lokal</h3>
+      <div style="overflow:auto;">
         <table>
-          <thead><tr><th>No. Surat</th><th>Layanan</th><th>NIK / No. KK</th><th>Nama</th><th>Aksi</th></tr></thead>
-          <tbody id="tabel-arsip"></tbody>
+          <thead><tr><th>No. Surat</th><th>Jenis</th><th>NIK</th><th>Nama</th><th>Aksi</th></tr></thead>
+          <tbody id="tbl-riwayat"></tbody>
         </table>
       </div>
     </section>
 
-    <section id="page-yanduk" class="hidden">
-      <div class="tabs" id="tabs-yanduk"></div>
-      <div class="panel">
-        <div class="panel-head" id="title-yanduk">Formulir F1.01</div>
-        <div class="grid">
-          <div><label>NO KK (16 Digit)</label><input id="yd-kk" maxlength="16" /></div>
-          <div><label>Nama Kepala Keluarga</label><input id="yd-nama" /></div>
-          <div><label>Alamat</label><input id="yd-alamat" /></div>
-          <div><label>RT / RW</label><input id="yd-rtrw" placeholder="002 / 001" /></div>
-        </div>
-        <div class="actions"><button class="primary" onclick="prosesSurat('Yanduk', activeYanduk, 'yd-kk', 'yd-nama', 'yd-alamat')">Proses &amp; Cetak</button></div>
-      </div>
-    </section>
-
-    <section id="page-pencapil" class="hidden">
-      <div class="tabs" id="tabs-pencapil"></div>
-      <div class="panel">
-        <div class="panel-head" id="title-pencapil">F-2.01A</div>
-        <div class="grid">
-          <div><label>NIK Pemohon / Subjek</label><input id="pc-nik" maxlength="16" /></div>
-          <div><label>Nama Lengkap</label><input id="pc-nama" /></div>
-          <div><label>Keterangan / Tempat &amp; Tgl Pemakaman</label><input id="pc-ket" /></div>
-        </div>
-        <div class="actions"><button class="primary" onclick="prosesSurat('Pencapil', activePencapil, 'pc-nik', 'pc-nama', 'pc-ket')">Simpan &amp; Cetak</button></div>
-      </div>
-    </section>
-
-    <section id="page-umum" class="hidden">
-      <div class="tabs" id="tabs-umum"></div>
-      <div class="panel">
-        <div class="panel-head" id="title-umum">P. Umum</div>
-        <div class="grid">
-          <div><label>NIK Pemohon</label><input id="um-nik" maxlength="16" /></div>
-          <div><label>Nama</label><input id="um-nama" /></div>
-          <div><label>Keperluan</label><textarea id="um-ket" rows="2"></textarea></div>
-        </div>
-        <div class="actions"><button class="primary" onclick="prosesSurat('Umum', activeUmum, 'um-nik', 'um-nama', 'um-ket')">Proses &amp; Cetak</button></div>
-      </div>
-    </section>
-
+    <!-- PENGATURAN -->
     <section id="page-pengaturan" class="panel hidden">
-      <div class="panel-head">Identitas Desa &amp; Penandatangan</div>
+      <h3 style="margin:0 0 12px;">Integrasi Apps Script &amp; Identitas Penandatangan</h3>
       <div class="grid">
-        <div><label>Alamat Desa</label><textarea id="cfg-alamat" rows="2"></textarea></div>
+        <div style="grid-column:1 / -1;">
+          <label>URL Web App Google Apps Script (/exec)</label>
+          <input id="cfg-gas" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <div><label>Alamat Kantor Desa</label><input id="cfg-alamat" /></div>
         <div><label>Kode Pos</label><input id="cfg-pos" /></div>
         <div>
           <label>a.n Jabatan</label>
           <select id="cfg-an-jabatan">
-            <option value="PETUGAS REGISTRAR">PETUGAS REGISTRAR</option>
-            <option value="KASI PELAYANAN">KASI PELAYANAN</option>
-            <option value="KASI PEMERINTAHAN">KASI PEMERINTAHAN</option>
-            <option value="SEKRETARIS DESA">SEKRETARIS DESA</option>
+            <option>PETUGAS REGISTRAR</option>
+            <option>KASI PELAYANAN</option>
+            <option>KASI PEMERINTAHAN</option>
+            <option>SEKRETARIS DESA</option>
           </select>
         </div>
         <div><label>Nama Penandatangan (a.n)</label><input id="cfg-an-nama" /></div>
-        <div><label>Pimpinan (Nama Kepala Desa)</label><input id="cfg-kades-nama" /></div>
-        <div><label>NIP Pimpinan</label><input id="cfg-kades-nip" /></div>
-        <div><label>URL Web App Apps Script (Opsional)</label><input id="cfg-gas-url" placeholder="https://script.google.com/macros/s/.../exec" /></div>
+        <div><label>Pimpinan (Nama Kepala Desa)</label><input id="cfg-kades" /></div>
+        <div><label>NIP Pimpinan</label><input id="cfg-nip" /></div>
       </div>
       <div class="actions">
-        <button class="primary" onclick="simpanConfig()">Simpan Pengaturan</button>
-        <button class="secondary" onclick="cetakPreview()">Cetak Preview</button>
+        <button class="btn-primary" onclick="saveCfg()">Simpan Pengaturan</button>
       </div>
     </section>
 
-    <iframe id="preview-frame" title="Preview Cetak"></iframe>
+    <iframe id="print-frame" class="hidden" title="Preview Cetak HTML" style="height:480px;margin-top:16px;"></iframe>
   </main>
 
   <script>
-    const YANDUK_TABS = ['F1.01','F1.02','F1.03','F1.04','F1.05','F1.06','F1.07'];
-    const PENCAPIL_TABS = ['F-2.01A','SPTJM','F-2.29 Lama + Pemakaman'];
-    const UMUM_TABS = ['P. Umum','P. SKCK','P. Izin Keramaian','Ket. Umum','Ket. Tidak Mampu','Ket. Usaha','Ket. Domisili Usaha','Model N'];
-    let activeYanduk = YANDUK_TABS[0], activePencapil = PENCAPIL_TABS[0], activeUmum = UMUM_TABS[0];
-
-    const defaultCfg = {
+    const DEF_CFG = {
+      gasUrl: 'https://script.google.com/macros/s/1svGcvUrOR_ykXnCzj--5CuUY1OxxI-fhNoj6S8ztwBWkEUrEH2cpESkY/exec',
       alamat: 'JL. DANASRI-PAGUBUGAN RT 002 RW 01 DESA KEMOJING KECAMATAN BINANGUN',
-      pos: '53281', anJabatan: 'PETUGAS REGISTRAR', anNama: '', kadesNama: '', kadesNip: '-', gasUrl: ''
+      pos: '53281', anJabatan: 'PETUGAS REGISTRAR', anNama: '', kades: 'RASITO', nip: '-'
     };
-    const getCfg = () => ({ ...defaultCfg, ...JSON.parse(localStorage.getItem('kemojing_cfg') || '{}') });
-    const getArsip = () => JSON.parse(localStorage.getItem('kemojing_arsip') || '[]');
+    const getCfg = () => ({ ...DEF_CFG, ...JSON.parse(localStorage.getItem('kemojing_v3_cfg') || '{}') });
+    const getLog = () => JSON.parse(localStorage.getItem('kemojing_v3_log') || '[]');
 
-    function buildTabs(id, items, onPick) {
-      const el = document.getElementById(id);
-      items.forEach((name, idx) => {
-        const b = document.createElement('button');
-        b.className = 'tab' + (idx === 0 ? ' active' : '');
-        b.textContent = name;
-        b.onclick = () => {
-          el.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
-          b.classList.add('active');
-          onPick(name);
-        };
-        el.appendChild(b);
-      });
+    function go(page) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('page-' + page).classList.remove('hidden');
+      if (page === 'f201') muatGas();
+      if (page !== 'sptjm' && page !== 'f229' && page !== 'riwayat') document.getElementById('print-frame').classList.add('hidden');
+    }
+    document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => go(b.dataset.page));
+
+    function muatGas() {
+      const url = getCfg().gasUrl;
+      if (url) document.getElementById('gas-frame').src = url;
+    }
+    function bukaGasTab() {
+      const url = getCfg().gasUrl;
+      if (url) window.open(url, '_blank');
     }
 
-    function loadConfigToForm() {
+    function loadCfg() {
       const c = getCfg();
-      ['alamat','pos','anJabatan','anNama','kadesNama','kadesNip','gasUrl'].forEach(k => {
-        const map = { alamat:'cfg-alamat', pos:'cfg-pos', anJabatan:'cfg-an-jabatan', anNama:'cfg-an-nama', kadesNama:'cfg-kades-nama', kadesNip:'cfg-kades-nip', gasUrl:'cfg-gas-url' };
-        document.getElementById(map[k]).value = c[k] || '';
-      });
-      renderStats();
+      document.getElementById('cfg-gas').value = c.gasUrl;
+      document.getElementById('cfg-alamat').value = c.alamat;
+      document.getElementById('cfg-pos').value = c.pos;
+      document.getElementById('cfg-an-jabatan').value = c.anJabatan;
+      document.getElementById('cfg-an-nama').value = c.anNama;
+      document.getElementById('cfg-kades').value = c.kades;
+      document.getElementById('cfg-nip').value = c.nip;
+      refreshStats();
     }
-
-    function simpanConfig() {
-      const cfg = {
+    function saveCfg() {
+      localStorage.setItem('kemojing_v3_cfg', JSON.stringify({
+        gasUrl: document.getElementById('cfg-gas').value.trim(),
         alamat: document.getElementById('cfg-alamat').value.trim(),
         pos: document.getElementById('cfg-pos').value.trim(),
         anJabatan: document.getElementById('cfg-an-jabatan').value,
         anNama: document.getElementById('cfg-an-nama').value.trim(),
-        kadesNama: document.getElementById('cfg-kades-nama').value.trim(),
-        kadesNip: document.getElementById('cfg-kades-nip').value.trim() || '-',
-        gasUrl: document.getElementById('cfg-gas-url').value.trim()
-      };
-      localStorage.setItem('kemojing_cfg', JSON.stringify(cfg));
-      renderStats();
+        kades: document.getElementById('cfg-kades').value.trim(),
+        nip: document.getElementById('cfg-nip').value.trim() || '-'
+      }));
       alert('Pengaturan tersimpan.');
+      refreshStats();
     }
 
-    function nextNoSurat() {
-      const seq = String(getArsip().length + 1).padStart(2, '0');
-      return `474.3/${seq}/2026`;
+    function nextNo() {
+      const log = getLog();
+      const n = log.filter(x => x.jenis === 'F-2.29 LAMA').length + 1;
+      return `474.3/${String(n).padStart(2,'0')}/2026`;
     }
-
-    function prosesSurat(kategori, jenis, idKode, idNama, idKet) {
-      const kode = document.getElementById(idKode).value.trim();
+    function simpanCetak(jenis, idNik, idNama, idKet) {
+      const nik = document.getElementById(idNik).value.trim();
       const nama = document.getElementById(idNama).value.trim();
       const ket = document.getElementById(idKet).value.trim();
       if (!nama) return alert('Nama wajib diisi.');
-      const noSurat = nextNoSurat();
-      const arsip = getArsip();
-      arsip.unshift({ noSurat, kategori: `${kategori} - ${jenis}`, kode, nama, ket });
-      localStorage.setItem('kemojing_arsip', JSON.stringify(arsip));
-      renderStats();
-      renderPreview({ noSurat, kategori: `${kategori} - ${jenis}`, kode, nama, ket });
+      const item = { no: nextNo(), jenis, nik, nama, ket };
+      const log = getLog(); log.unshift(item);
+      localStorage.setItem('kemojing_v3_log', JSON.stringify(log));
+      refreshStats();
+      showPrint(item);
     }
-
-    function renderPreview(item) {
+    function showPrint(it) {
       const c = getCfg();
       const ttd = c.anNama
-        ? `a.n. Kepala Desa Kemojing<br>${c.anJabatan}<br><br><br><strong>${c.anNama}</strong>`
-        : `Kepala Desa Kemojing<br><br><br><strong>${c.kadesNama || '(Belum diisi)'}</strong><br>NIP: ${c.kadesNip}`;
-      const html = `<!doctype html><html><body style="font-family:serif;padding:36px;max-width:720px;margin:auto;">
+        ? `a.n. Kepala Desa Kemojing<br>${c.anJabatan}<br><br><br><b>${c.anNama}</b>`
+        : `Kepala Desa Kemojing<br><br><br><b>${c.kades}</b><br>NIP: ${c.nip}`;
+      const f = document.getElementById('print-frame');
+      f.classList.remove('hidden');
+      f.srcdoc = `<!doctype html><html><body style="font-family:serif;padding:32px;max-width:720px;margin:auto;">
         <h3 style="text-align:center;margin:0">PEMERINTAH KABUPATEN CILACAP</h3>
         <h2 style="text-align:center;margin:2px 0">DESA KEMOJING - KECAMATAN BINANGUN</h2>
-        <p style="text-align:center;font-size:12px;border-bottom:2px solid #000;padding-bottom:8px">${c.alamat} Kode Pos ${c.pos}</p>
-        <p><strong>Nomor:</strong> ${item.noSurat} &nbsp;|&nbsp; <strong>Jenis:</strong> ${item.kategori}</p>
-        <p><strong>NIK / No. KK:</strong> ${item.kode || '-'}<br><strong>Nama:</strong> ${item.nama}<br><strong>Keterangan:</strong> ${item.ket || '-'}</p>
-        <div style="margin-top:48px;display:flex;justify-content:flex-end"><div style="width:260px;text-align:center">${ttd}</div></div>
+        <p style="text-align:center;font-size:12px;border-bottom:2px solid #000;padding-bottom:8px">${c.alamat} ${c.pos}</p>
+        <p><b>Nomor:</b> ${it.no} &nbsp;|&nbsp; <b>Layanan:</b> ${it.jenis}</p>
+        <p><b>NIK:</b> ${it.nik || '-'}<br><b>Nama:</b> ${it.nama}<br><b>Keterangan:</b> ${it.ket || '-'}</p>
+        <div style="margin-top:44px;display:flex;justify-content:flex-end"><div style="width:260px;text-align:center">${ttd}</div></div>
       </body></html>`;
-      document.getElementById('preview-frame').srcdoc = html;
     }
+    window.lihat = i => showPrint(getLog()[i]);
 
-    function renderStats() {
-      const arsip = getArsip();
-      const c = getCfg();
-      document.getElementById('stat-arsip').textContent = arsip.length;
-      document.getElementById('stat-nosurat').textContent = nextNoSurat();
-      document.getElementById('stat-ttd').textContent = c.anNama ? `${c.anJabatan} (${c.anNama})` : (c.kadesNama || '-');
-      document.getElementById('tabel-arsip').innerHTML = arsip.map((r, i) =>
-        `<tr><td>${r.noSurat}</td><td>${r.kategori}</td><td>${r.kode}</td><td>${r.nama}</td><td><button onclick="lihatArsip(${i})">Lihat</button></td></tr>`
+    function refreshStats() {
+      const log = getLog();
+      document.getElementById('nav-count').textContent = log.length;
+      document.getElementById('stat-total').textContent = log.length;
+      document.getElementById('stat-f201').textContent = log.filter(x => x.jenis === 'F-2.01A').length;
+      document.getElementById('stat-sptjm').textContent = log.filter(x => x.jenis === 'SPTJM').length;
+      document.getElementById('stat-f229').textContent = log.filter(x => x.jenis === 'F-2.29 LAMA').length;
+      document.getElementById('stat-next').textContent = 'Berikutnya: ' + nextNo();
+      document.getElementById('tbl-riwayat').innerHTML = log.map((r,i) =>
+        `<tr><td>${r.no}</td><td>${r.jenis}</td><td>${r.nik}</td><td>${r.nama}</td><td><button onclick="lihat(${i})">Cetak</button></td></tr>`
       ).join('');
     }
-    window.lihatArsip = i => renderPreview(getArsip()[i]);
-    window.cetakPreview = () => document.getElementById('preview-frame').contentWindow.print();
-
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const p = btn.dataset.page;
-        document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
-        document.getElementById('page-' + p).classList.remove('hidden');
-      };
-    });
-
-    buildTabs('tabs-yanduk', YANDUK_TABS, n => { activeYanduk = n; document.getElementById('title-yanduk').textContent = 'Formulir ' + n; });
-    buildTabs('tabs-pencapil', PENCAPIL_TABS, n => { activePencapil = n; document.getElementById('title-pencapil').textContent = n; });
-    buildTabs('tabs-umum', UMUM_TABS, n => { activeUmum = n; document.getElementById('title-umum').textContent = n; });
-    loadConfigToForm();
+    loadCfg();
   </script>
 </body>
 </html>
